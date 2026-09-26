@@ -2,7 +2,8 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:layoutDirection="ltr">
 
     <ImageView
         android:id="@+id/widget_bg"
@@ -16,35 +17,59 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="12dp">
+        android:padding="12dp"
+        android:layoutDirection="ltr">
 
-        <!-- Top row: Next Prayer label, Location & Settings Shortcut -->
+        <!-- Top row: Next Prayer & Hijri date on Start (left), Location & Settings on End (right) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:layoutDirection="ltr">
 
-            <TextView
-                android:id="@+id/widget_label_next"
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="الصلاة التالية"
-                android:textColor="#C8D6C6"
-                android:textSize="11.5sp"
-                android:textStyle="bold"
-                android:maxLines="1" />
+                android:orientation="vertical"
+                android:gravity="start|center_vertical"
+                android:layoutDirection="ltr">
+
+                <TextView
+                    android:id="@+id/widget_label_next"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Next Prayer"
+                    android:textColor="#C8D6C6"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold"
+                    android:textAlignment="viewStart"
+                    android:maxLines="1" />
+
+                <TextView
+                    android:id="@+id/widget_hijri_date"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="15 Rabi' al-Thani 1448 AH"
+                    android:textColor="#8CA389"
+                    android:textSize="9.5sp"
+                    android:textAlignment="viewStart"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+            </LinearLayout>
 
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:layoutDirection="ltr">
 
                 <ImageView
-                    android:layout_width="12dp"
-                    android:layout_height="12dp"
+                    android:layout_width="11dp"
+                    android:layout_height="11dp"
                     android:src="@drawable/ic_location_pin"
                     android:contentDescription="@null" />
 
@@ -52,24 +77,24 @@
                     android:id="@+id/widget_location_text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
-                    android:text="موقعي"
+                    android:layout_marginStart="3dp"
+                    android:layout_marginEnd="6dp"
+                    android:text="My Location"
                     android:textColor="#C8D6C6"
-                    android:textSize="11sp"
+                    android:textSize="10.5sp"
                     android:textStyle="bold"
                     android:maxLines="1"
                     android:ellipsize="end"
                     android:maxWidth="80dp" />
-            </LinearLayout>
 
-            <ImageView
-                android:id="@+id/widget_btn_settings"
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:layout_marginStart="6dp"
-                android:padding="3dp"
-                android:src="@drawable/ic_widget_settings"
-                android:contentDescription="@null" />
+                <ImageView
+                    android:id="@+id/widget_btn_settings"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:padding="3dp"
+                    android:src="@drawable/ic_widget_settings"
+                    android:contentDescription="@null" />
+            </LinearLayout>
         </LinearLayout>
 
         <!-- Main section: Prayer Name and Time -->
@@ -78,26 +103,29 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:gravity="center_vertical"
-            android:layout_marginTop="2dp">
+            android:gravity="start|center_vertical"
+            android:layout_marginTop="2dp"
+            android:layoutDirection="ltr">
 
             <TextView
                 android:id="@+id/widget_prayer_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="الفجر"
+                android:text="Fajr"
                 android:textColor="#F4F8F3"
                 android:textSize="24sp"
                 android:textStyle="bold"
+                android:textAlignment="viewStart"
                 android:maxLines="1" />
 
             <TextView
                 android:id="@+id/widget_prayer_sub"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="إقامة الفجر"
+                android:text="Adhan for Fajr"
                 android:textColor="#8CA389"
                 android:textSize="11sp"
+                android:textAlignment="viewStart"
                 android:maxLines="1" />
 
             <TextView
@@ -109,6 +137,7 @@
                 android:textColor="#FFFFFF"
                 android:textSize="26sp"
                 android:textStyle="bold"
+                android:textAlignment="viewStart"
                 android:maxLines="1" />
         </LinearLayout>
 
@@ -118,16 +147,18 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:layout_marginTop="4dp">
+            android:layout_marginTop="4dp"
+            android:layoutDirection="ltr">
 
             <TextView
                 android:id="@+id/widget_remaining_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="الوقت المتبقي"
+                android:text="Time Remaining"
                 android:textColor="#A5C89E"
                 android:textSize="11.5sp"
                 android:textStyle="bold"
+                android:textAlignment="viewStart"
                 android:maxLines="1" />
 
             <FrameLayout
