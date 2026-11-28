@@ -180,7 +180,7 @@ fun HomeScreen(
                     prefs.setLocation(lat!!, lng!!, resolved)
                 }
             } else if (city == null || city == "موقعي" || city.equals("My location", ignoreCase = true)) {
-                val fallback = if (selectedLanguage == "en") "My Location" else "موقعي"
+                val fallback = if (selectedLanguage == "ar") "موقعي" else "My Location"
                 resolvedCity = fallback
                 if (city != fallback) {
                     prefs.setLocation(lat!!, lng!!, fallback)
@@ -190,7 +190,7 @@ fun HomeScreen(
     }
 
     val currentCityLabel = resolvedCity ?: city?.let {
-        if (it == "موقعي" && selectedLanguage == "en") "My Location"
+        if (it == "موقعي" && selectedLanguage != "ar") "My Location"
         else if (it.equals("My location", ignoreCase = true) && selectedLanguage == "ar") "موقعي"
         else it
     }

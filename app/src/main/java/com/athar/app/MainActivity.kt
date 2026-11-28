@@ -16,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
+import com.athar.app.data.AppLanguages
 import com.athar.app.data.AppPreferences
 import com.athar.app.data.BatteryOptimizationHelper
 import com.athar.app.data.LauncherIconController
@@ -184,7 +185,8 @@ class MainActivity : ComponentActivity() {
 
             applyLocale(selectedLanguage)
 
-            val layoutDirection = if (selectedLanguage == "ar") LayoutDirection.Rtl else LayoutDirection.Ltr
+            val layoutDirection =
+                if (AppLanguages.isRtl(selectedLanguage)) LayoutDirection.Rtl else LayoutDirection.Ltr
             CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
                 AtharTheme {
                     when (isOnboardingCompleted) {

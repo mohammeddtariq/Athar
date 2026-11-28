@@ -97,6 +97,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import com.athar.app.R
+import com.athar.app.data.AppLanguages
 import com.athar.app.data.AppPreferences
 import com.athar.app.data.CalcMethod
 import com.athar.app.data.HijriDateHelper
@@ -318,7 +319,7 @@ fun SettingsScreen(
             val fix = LocationHelper.freshFix(context.applicationContext)
             if (fix != null) {
                 val resolved = LocationHelper.resolveCityName(context, fix.first, fix.second, language)
-                val cityText = resolved ?: if (language == "en") "My Location" else "موقعي"
+                val cityText = resolved ?: if (language == "ar") "موقعي" else "My Location"
                 prefs.setLocation(fix.first, fix.second, cityText)
                 PrayerNotifications.scheduleNext(context)
             }
@@ -604,36 +605,31 @@ fun SettingsScreen(
             // ── Language ──
             item {
                 SectionCard(title = stringResource(R.string.settings_language)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        LangChip(
-                            label = "العربية",
-                            selected = language == "ar",
-                            modifier = Modifier.weight(1f),
-                            onClick = {
-                                scope.launch {
-                                    prefs.setLanguage("ar")
-                                    AtharWidgetUpdater.updateAllWidgetsSuspend(context)
-                                    applyLocaleToContext(context, "ar")
-                                    context.findActivity()?.recreate()
+                    val pickLanguage: (String) -> Unit = { code ->
+                        scope.launch {
+                            prefs.setLanguage(code)
+                            AtharWidgetUpdater.updateAllWidgetsSuspend(context)
+                            applyLocaleToContext(context, code)
+                            context.findActivity()?.recreate()
+                        }
+                    }
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        AppLanguages.all.chunked(2).forEach { row ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                row.forEach { lang ->
+                                    LangChip(
+                                        label = lang.nativeName,
+                                        selected = language == lang.code,
+                                        modifier = Modifier.weight(1f),
+                                        onClick = { pickLanguage(lang.code) }
+                                    )
                                 }
+                                if (row.size == 1) Spacer(Modifier.weight(1f))
                             }
-                        )
-                        LangChip(
-                            label = "English",
-                            selected = language == "en",
-                            modifier = Modifier.weight(1f),
-                            onClick = {
-                                scope.launch {
-                                    prefs.setLanguage("en")
-                                    AtharWidgetUpdater.updateAllWidgetsSuspend(context)
-                                    applyLocaleToContext(context, "en")
-                                    context.findActivity()?.recreate()
-                                }
-                            }
-                        )
+                        }
                     }
                 }
             }
@@ -683,7 +679,7 @@ fun SettingsScreen(
                         )
                         Spacer(Modifier.width(6.dp))
                         val displayCity = city?.let {
-                            if (it == "موقعي" && language == "en") "My Location"
+                            if (it == "موقعي" && language != "ar") "My Location"
                             else if (it.equals("My location", ignoreCase = true) && language == "ar") "موقعي"
                             else it
                         } ?: stringResource(R.string.home_location_not_set)

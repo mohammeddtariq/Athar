@@ -99,6 +99,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.athar.app.R
+import com.athar.app.data.AppLanguages
 import com.athar.app.data.AppPreferences
 import com.athar.app.data.BatteryOptimizationHelper
 import com.athar.app.data.CalcMethod
@@ -193,7 +194,7 @@ fun OnboardingFlow(
                 selectedCity = null
                 val lang = language ?: "ar"
                 val resolved = LocationHelper.resolveCityName(context, fix.first, fix.second, lang)
-                gpsLabel = resolved ?: if (lang == "en") "My Location" else "موقعي"
+                gpsLabel = resolved ?: if (lang == "ar") "موقعي" else "My Location"
             }
             gpsLocating = false
         }
@@ -210,7 +211,7 @@ fun OnboardingFlow(
                 val gps = gpsLatLng
                 if (gps != null) {
                     val resolved = gpsLabel ?: LocationHelper.resolveCityName(context, gps.first, gps.second, lang)
-                    val cityText = resolved ?: if (lang == "en") "My Location" else "موقعي"
+                    val cityText = resolved ?: if (lang == "ar") "موقعي" else "My Location"
                     prefs.setLocation(gps.first, gps.second, cityText)
                 } else if (selectedCity != null) {
                     prefs.setLocation(
@@ -641,7 +642,8 @@ private fun GreetingStep(
     onNext: () -> Unit,
     onSkip: () -> Unit
 ) {
-    val isAr = language != "en"
+    // Before a choice is made the app opens in Arabic, so null counts as Arabic.
+    val isAr = language == null || language == "ar"
     val bio = if (isAr) "رفيقك المسلم" else "Your Muslim companion app"
     val title = if (isAr) "اختر لغتك" else "Choose your language"
 
@@ -672,24 +674,24 @@ private fun GreetingStep(
             color = AtharPrimaryLight
         )
         Spacer(Modifier.height(20.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            LanguageCard(
-                languageName = "العربية",
-                languageSubtitle = "Arabic",
-                isSelected = language == "ar",
-                onClick = { onPickLanguage("ar") },
-                modifier = Modifier.weight(1f)
-            )
-            LanguageCard(
-                languageName = "English",
-                languageSubtitle = "الإنجليزية",
-                isSelected = language == "en",
-                onClick = { onPickLanguage("en") },
-                modifier = Modifier.weight(1f)
-            )
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            AppLanguages.all.chunked(2).forEach { row ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    row.forEach { lang ->
+                        LanguageCard(
+                            languageName = lang.nativeName,
+                            languageSubtitle = lang.englishName,
+                            isSelected = language == lang.code,
+                            onClick = { onPickLanguage(lang.code) },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                    if (row.size == 1) Spacer(Modifier.weight(1f))
+                }
+            }
         }
         Spacer(Modifier.height(24.dp))
         SetupPrimaryButton(
@@ -773,7 +775,7 @@ private fun NotificationStep(
 ) {
     // The system locale is still the default during setup, so the chosen
     // language is applied explicitly here instead of via resources.
-    val isAr = language != "en"
+    val isAr = language == "ar"
     val title = if (isAr) "تنبيهات الصلاة" else "Prayer reminders"
     val sub = if (isAr) "اسمح بالتنبيهات ليذكّرك أَثَر عند دخول كل صلاة."
         else "Allow notifications so Athar can remind you at each prayer time."
@@ -857,7 +859,7 @@ private fun BatteryStep(
     onLater: () -> Unit,
     onBack: () -> Unit
 ) {
-    val isAr = language != "en"
+    val isAr = language == "ar"
     val title = if (isAr) "العمل بدون قيود في الخلفية" else "Unrestricted Background"
     val sub = if (isAr) "لضمان دقة مواقيت الصلاة ووصول تنبيهات الأذان والتحديثات في وقتها دون أن يوقفها نظام توفير الطاقة، يُرجى السماح لـ «أَثَر» بالعمل بدون قيود."
         else "To ensure prayer calls and app update alerts arrive precisely on time without system sleep delays, please allow Athar to run unrestricted in battery settings."
@@ -1294,7 +1296,7 @@ private fun LanguageCard(
     )
     Box(
         modifier = modifier
-            .height(120.dp)
+            .height(82.dp)
             .clip(RoundedCornerShape(18.dp))
             .border(1.2.dp, borderColor, RoundedCornerShape(18.dp))
             .background(bgColor)
@@ -1308,12 +1310,12 @@ private fun LanguageCard(
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
-            modifier = Modifier.padding(14.dp)
+            modifier = Modifier.padding(10.dp)
         ) {
             if (isSelected) {
                 Box(
                     modifier = Modifier
-                        .size(24.dp)
+                        .size(20.dp)
                         .background(AtharPrimary, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
@@ -1321,18 +1323,18 @@ private fun LanguageCard(
                         Icons.Rounded.Check,
                         contentDescription = null,
                         tint = AtharTextOnPrimary,
-                        modifier = Modifier.size(15.dp)
+                        modifier = Modifier.size(13.dp)
                     )
                 }
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(5.dp))
             } else {
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(25.dp))
             }
             Text(
                 text = languageName,
                 fontFamily = ThmanyahSans,
                 fontWeight = FontWeight.Black,
-                fontSize = 17.sp,
+                fontSize = 15.sp,
                 color = if (isSelected) AtharPrimaryLight else AtharTextPrimary,
                 textAlign = TextAlign.Center
             )
@@ -1364,7 +1366,7 @@ private fun ThemeStep(
     onBack: () -> Unit,
     onNext: () -> Unit
 ) {
-    val isAr = language != "en"
+    val isAr = language == "ar"
 
     Column(
         modifier = Modifier

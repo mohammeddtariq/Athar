@@ -1,0 +1,25 @@
+# Crowdin configuration for Athar.
+#
+# English (`res/values/strings.xml`) is the source of truth. Arabic
+# (`res/values-ar`) is maintained in-repo and is intentionally NOT a Crowdin
+# target, so the app's original voice is never overwritten by community edits.
+#
+# Setup:
+#   1. Create a Crowdin project with English as the source language.
+#   2. Add the target languages listed in app/src/main/java/com/athar/app/data/AppLanguages.kt
+#   3. Export CROWDIN_PROJECT_ID and CROWDIN_PERSONAL_TOKEN in the environment.
+#   4. `crowdin upload sources` then `crowdin download` (or wire the Crowdin
+#      GitHub app to open a pull request with new translations).
+
+project_id_env: CROWDIN_PROJECT_ID
+api_token_env: CROWDIN_PERSONAL_TOKEN
+preserve_hierarchy: true
+
+files:
+  - source: /app/src/main/res/values/strings.xml
+    translation: /app/src/main/res/values-%two_letters_code%/%original_file_name%
+    languages_mapping:
+      two_letters_code:
+        zh-CN: zh
+        pt-BR: pt
+        pt-PT: pt

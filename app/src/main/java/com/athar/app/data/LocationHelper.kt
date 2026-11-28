@@ -186,7 +186,7 @@ object LocationHelper {
 }
 
 data class PresetCity(val labelEn: String, val labelAr: String, val lat: Double, val lng: Double) {
-    fun display(lang: String?): String = if (lang == "en") labelEn else labelAr
+    fun display(lang: String?): String = if (lang == "ar") labelAr else labelEn
 }
 
 val presetCities = listOf(

@@ -45,7 +45,7 @@ fun HanafiAsrSetting(
 ) {
     // During setup the system locale is still the default, so an explicit
     // language override is accepted; settings (lang = null) uses resources.
-    fun pick(en: String, ar: String): String = if (lang == "en") en else ar
+    fun pick(en: String, ar: String): String = if (lang == "ar") ar else en
     val title = lang?.let { pick("School", "المذهب") }
         ?: stringResource(R.string.settings_school)
     val toggleTitle = lang?.let { pick("Hanafi Asr", "العصر على الحنفي") }
