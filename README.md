@@ -50,7 +50,10 @@ A curated collection of authentic supplications drawn from Hisnul Muslim. Design
 A responsive compass utilizing real-time device sensors to indicate the precise direction and distance to the Kaaba in Makkah, complete with sensor calibration feedback.
 
 ### 🔔 Contemplative Reminders
-Thoughtful, poetic notification phrases in both Arabic and English tailored for every prayer time. Complemented by a custom-crafted, gentle notification chime designed specifically for the Athar identity.
+Thoughtful, poetic notification phrases in every interface language, tailored for each prayer time. Complemented by a custom-crafted, gentle notification chime designed specifically for the Athar identity.
+
+### 🌍 Fifteen Languages
+Arabic, English, French, Spanish, German, Portuguese, Russian, Turkish, Indonesian, Malay, Urdu, Persian, Bengali, Hindi and Simplified Chinese — with right-to-left layouts for Arabic, Urdu and Persian.
 
 ### 🛡️ Pure and Distraction-Free
 Completely offline-capable and free of third-party analytics, account mandates, and advertisements. Your worship remains private, focused, and uninterrupted.
