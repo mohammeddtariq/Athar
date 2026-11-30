@@ -4745,60 +4745,66 @@ private fun AmanahFullscreenPlayer(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    // 1. Sleep Timer Button (Bottom-Left)
-                    val isTimerActive = AlAmanahAudioController.sleepTimerMinutes != null
-                    Box(
-                        modifier = Modifier
-                            .size(42.dp)
-                            .clip(CircleShape)
-                            .background(if (isTimerActive) Color.White.copy(alpha = 0.16f) else Color.White.copy(alpha = 0.08f))
-                            .border(
-                                1.dp,
-                                if (isTimerActive) AmoledAccent.copy(alpha = 0.5f) else Color.Transparent,
-                                CircleShape
-                            )
-                            .clickable(
-                                interactionSource = remember { MutableInteractionSource() },
-                                indication = null,
-                                onClick = onOpenSleepTimer
-                            ),
-                        contentAlignment = Alignment.Center
+                    // 1-2. Sleep timer and the nature layer sit together, so the
+                    // ambience control is a short reach from the timer.
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Bedtime,
-                            contentDescription = "Sleep Timer",
-                            tint = if (isTimerActive) AmoledAccent else Color.White.copy(alpha = 0.85f),
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-
-                    // 2. Nature Sounds Button (opens the ambience sheet)
-                    val isNatureOn = AmanahAmbienceController.isPlaying
-                    Box(
-                        modifier = Modifier
-                            .size(42.dp)
-                            .clip(CircleShape)
-                            .background(if (isNatureOn) Color.White.copy(alpha = 0.16f) else Color.White.copy(alpha = 0.08f))
-                            .border(
-                                1.dp,
-                                if (isNatureOn) AmoledAccent.copy(alpha = 0.5f) else Color.Transparent,
-                                CircleShape
+                        // 1. Sleep Timer Button (Bottom-Left)
+                        val isTimerActive = AlAmanahAudioController.sleepTimerMinutes != null
+                        Box(
+                            modifier = Modifier
+                                .size(42.dp)
+                                .clip(CircleShape)
+                                .background(if (isTimerActive) Color.White.copy(alpha = 0.16f) else Color.White.copy(alpha = 0.08f))
+                                .border(
+                                    1.dp,
+                                    if (isTimerActive) AmoledAccent.copy(alpha = 0.5f) else Color.Transparent,
+                                    CircleShape
+                                )
+                                .clickable(
+                                    interactionSource = remember { MutableInteractionSource() },
+                                    indication = null,
+                                    onClick = onOpenSleepTimer
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Bedtime,
+                                contentDescription = "Sleep Timer",
+                                tint = if (isTimerActive) AmoledAccent else Color.White.copy(alpha = 0.85f),
+                                modifier = Modifier.size(20.dp)
                             )
-                            .clickable(
-                                interactionSource = remember { MutableInteractionSource() },
-                                indication = null,
-                                onClick = onOpenNatureSounds
-                            ),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Forest,
-                            contentDescription = if (isArabic) "أصوات الطبيعة" else "Nature Sounds",
-                            tint = if (isNatureOn) AmoledAccent else Color.White.copy(alpha = 0.85f),
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
+                        }
 
+                        // 2. Nature Sounds Button (opens the ambience sheet)
+                        val isNatureOn = AmanahAmbienceController.isPlaying
+                        Box(
+                            modifier = Modifier
+                                .size(42.dp)
+                                .clip(CircleShape)
+                                .background(if (isNatureOn) Color.White.copy(alpha = 0.16f) else Color.White.copy(alpha = 0.08f))
+                                .border(
+                                    1.dp,
+                                    if (isNatureOn) AmoledAccent.copy(alpha = 0.5f) else Color.Transparent,
+                                    CircleShape
+                                )
+                                .clickable(
+                                    interactionSource = remember { MutableInteractionSource() },
+                                    indication = null,
+                                    onClick = onOpenNatureSounds
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Forest,
+                                contentDescription = if (isArabic) "أصوات الطبيعة" else "Nature Sounds",
+                                tint = if (isNatureOn) AmoledAccent else Color.White.copy(alpha = 0.85f),
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    }
                     // 3. Combined Audio Output & Reciter Capsule (Center)
                     Box(
                         modifier = Modifier
