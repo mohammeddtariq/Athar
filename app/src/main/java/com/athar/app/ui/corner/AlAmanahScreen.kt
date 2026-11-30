@@ -111,6 +111,7 @@ import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Insights
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.LibraryMusic
+import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.NightsStay
@@ -1309,6 +1310,7 @@ private fun amanahNatureIcon(sound: AmanahNatureSound): ImageVector = when (soun
     "ocean" -> Icons.Rounded.Waves
     "stream" -> Icons.Rounded.Water
     "night" -> Icons.Rounded.NightsStay
+    "fire" -> Icons.Rounded.LocalFireDepartment
     else -> Icons.Rounded.Air
 }
 
