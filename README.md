@@ -40,8 +40,14 @@ Free from commercial advertisements, tracking algorithms, and noisy interfaces, 
 ### 🕌 Prayer Horizons
 Precise astronomical calculations based on major global conventions. The prayer experience includes flexible juristic options for Asr, dynamic remaining time tracking, and reflective pauses that help center your schedule around your worship.
 
+### 📱 Home Screen Widgets
+A next-prayer capsule and a wide prayer strip keep the day's timings on the home screen, following the selected theme, language, and number style, with a live countdown to the coming prayer.
+
 ### 📖 The Quranic Sanctuary
 A tranquil space dedicated to the words of the Holy Quran. Designed for continuous reflection, offering comfortable reading modes, customizable typography, and streaming recitations by esteemed reciters.
+
+### 🌿 Ambient Stillness
+Layer a quiet, recorded soundscape beneath a recitation or a Tawasheeh session — rain, forest birds, ocean waves, a flowing river, night crickets, or a soft fire. Each texture loops seamlessly, has its own volume, and fades out with the sleep timer.
 
 ### 🤲 Daily Remembrance
 A curated collection of authentic supplications drawn from Hisnul Muslim. Designed for daily morning, evening, and post-prayer Adhkar, supported by an intuitive digital counter with gentle haptic response.
