@@ -34,8 +34,8 @@ data class AmanahTawasheehTrack(
 /**
  * A nature sound that plays on its own loop behind whatever else the user is
  * doing: rain on a window, a forest at dawn, the sea, a stream, night crickets
- * and a cool breeze. The clips are generated textures shipped in `res/raw`, so
- * nothing here depends on the network or on a third-party recording.
+ * and a quiet fire. The clips are field recordings shipped in `res/raw`, each
+ * one folded into a seamless loop, so nothing here depends on the network.
  */
 data class AmanahNatureSound(
     val id: String,
@@ -101,14 +101,14 @@ val AmanahNatureSounds: List<AmanahNatureSound> = listOf(
         tintEnd = 0xFF12111F
     ),
     AmanahNatureSound(
-        id = "breeze",
-        nameAr = "نسيم",
-        nameEn = "Breeze",
-        subtitleAr = "هواءٌ خفيف",
-        subtitleEn = "A light wind",
-        resId = R.raw.nature_breeze,
-        tintStart = 0xFF3E4A52,
-        tintEnd = 0xFF141A1E
+        id = "fire",
+        nameAr = "موقد",
+        nameEn = "Fire",
+        subtitleAr = "دفءٌ يُطقطق",
+        subtitleEn = "Crackle and warmth",
+        resId = R.raw.nature_fire,
+        tintStart = 0xFF5A3A28,
+        tintEnd = 0xFF1C110B
     )
 )
 
