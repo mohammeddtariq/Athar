@@ -1,9 +1,13 @@
 # Ensure GitHub Linguist calculates language statistics for Kotlin only
-# and ignores generated HTML build reports, JSON assets, and Gradle wrappers.
+# and ignores generated HTML build reports, JSON assets, Gradle wrappers,
+# and maintenance scripts.
 *.html linguist-detectable=false
 *.html linguist-vendored
 *.json linguist-vendored
 *.xml linguist-vendored
+*.ps1 linguist-detectable=false
+*.psm1 linguist-detectable=false
+*.psd1 linguist-detectable=false
 build/** linguist-vendored
 app/build/** linguist-vendored
 gradlew linguist-vendored
