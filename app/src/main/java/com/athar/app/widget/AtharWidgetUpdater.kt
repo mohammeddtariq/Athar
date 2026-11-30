@@ -126,7 +126,12 @@ object AtharWidgetUpdater {
                     val heightDp = options
                         .getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 150)
                         .coerceAtLeast(100)
-                    val metrics = nextWidgetMetrics(appContext, heightDp)
+                    val metrics = nextWidgetMetrics(
+                        appContext,
+                        heightDp,
+                        snapshot.widgetNumberStyle
+                    )
+                    applyCountdownDirection(views, snapshot.widgetNumberStyle)
                     tintCountdownPill(
                         appContext,
                         views,
@@ -181,10 +186,19 @@ object AtharWidgetUpdater {
      * multiple of one scale, so the capsule grows and shrinks with the widget
      * instead of being tuned for a single grid.
      */
-    private fun nextWidgetMetrics(context: Context, heightDp: Int): NextWidgetMetrics {
+    private fun nextWidgetMetrics(
+        context: Context,
+        heightDp: Int,
+        numberStyle: NumberStylePreference
+    ): NextWidgetMetrics {
         val scale = (heightDp / 155f).coerceIn(0.78f, 2.4f)
         val pillSp = 9.5f * scale
         val density = context.resources.displayMetrics.density
+        // The capsule is measured against the exact countdown shape it will
+        // hold: hours:minutes:seconds for Western digits, hours:minutes for
+        // Arabic-Indic ones. That keeps the digits hugging the leading edge
+        // instead of floating inside a capsule sized for another format.
+        val sample = if (numberStyle == NumberStylePreference.ARABIC_INDIC) "٠٠:٠٠" else "0:00:00"
         val widestCountdownDp = runCatching {
             // The chronometer is drawn by the system face, so measure with it
             // and leave a little slack for wide digit variants.
@@ -196,7 +210,7 @@ object AtharWidgetUpdater {
                     context.resources.displayMetrics
                 )
             }
-            paint.measureText("0:00:00") / density
+            paint.measureText(sample) / density
         }.getOrDefault(38f)
         return NextWidgetMetrics(
             nameSp = 20.5f * scale,
@@ -206,10 +220,27 @@ object AtharWidgetUpdater {
             labelSp = 9.25f * scale,
             locationSp = 8.25f * scale,
             pillSp = pillSp,
-            pillWidthDp = (widestCountdownDp + 22f).toInt().coerceIn(48, 160),
+            pillWidthDp = (widestCountdownDp + 16f).toInt().coerceIn(40, 160),
             pillHeightDp = (pillSp * 1.45f + 5f).toInt().coerceIn(16, 48),
             showGregorian = heightDp >= 185,
             showAdhanSub = heightDp >= 142
+        )
+    }
+
+    /**
+     * Pins the countdown capsule to the edge its digits read from: Western
+     * digits begin at the far left, Arabic-Indic ones at the far right. The row
+     * therefore follows the number style, not the interface language.
+     */
+    private fun applyCountdownDirection(views: RemoteViews, numberStyle: NumberStylePreference) {
+        views.setInt(
+            R.id.widget_countdown_row,
+            "setLayoutDirection",
+            if (numberStyle == NumberStylePreference.ARABIC_INDIC) {
+                View.LAYOUT_DIRECTION_RTL
+            } else {
+                View.LAYOUT_DIRECTION_LTR
+            }
         )
     }
 
@@ -246,7 +277,7 @@ object AtharWidgetUpdater {
         val options = appWidgetManager.getAppWidgetOptions(widgetId)
         val widthDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 160).coerceAtLeast(110)
         val heightDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 150).coerceAtLeast(100)
-        val metrics = nextWidgetMetrics(context, heightDp)
+        val metrics = nextWidgetMetrics(context, heightDp, snapshot.widgetNumberStyle)
         val bgBitmap = generateWidgetBackground(
             context,
             widthDp,
@@ -257,6 +288,7 @@ object AtharWidgetUpdater {
             palette.cardBorder.toArgb()
         )
         tintWidgetText(views, palette, wide = false)
+        applyCountdownDirection(views, snapshot.widgetNumberStyle)
         tintCountdownPill(
             context,
             views,
