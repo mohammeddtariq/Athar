@@ -40,17 +40,17 @@ Free from commercial advertisements, tracking algorithms, and noisy interfaces, 
 ### 🕌 Prayer Horizons
 Precise astronomical calculations based on major global conventions. The prayer experience includes flexible juristic options for Asr, dynamic remaining time tracking, and reflective pauses that help center your schedule around your worship.
 
-### 📱 Home Screen Widgets
-A next-prayer capsule and a wide prayer strip keep the day's timings on the home screen, following the selected theme, language, and number style, with a live countdown to the coming prayer.
-
 ### 📖 The Quranic Sanctuary
-A tranquil space dedicated to the words of the Holy Quran. Designed for continuous reflection, offering comfortable reading modes, customizable typography, and streaming recitations by esteemed reciters.
+A tranquil space dedicated to the words of the Holy Quran. Designed for continuous reflection, with comfortable reading modes and customizable typography.
 
-### 🌿 Ambient Stillness
-Layer a quiet, recorded soundscape beneath a recitation or a Tawasheeh session — rain, forest birds, ocean waves, a flowing river, night crickets, or a soft fire. Each texture loops seamlessly, has its own volume, and fades out with the sleep timer.
+### 🎧 Al-Amanah
+A sanctuary for listening: recitations from esteemed reciters, live Quran radio from Cairo and Makkah, and a growing Tawasheeh collection. A recorded soundscape — rain, forest birds, waves, a river, night crickets, or a soft fire — can run underneath, with its own volume and a sleep timer.
 
 ### 🤲 Daily Remembrance
 A curated collection of authentic supplications drawn from Hisnul Muslim. Designed for daily morning, evening, and post-prayer Adhkar, supported by an intuitive digital counter with gentle haptic response.
+
+### 📿 Al-Yaqut
+A hand-strung digital masbaha: thirty-three ivory pearls with brass dividers, the chosen dhikr above and the tally in the middle. Gentle haptics and sound mark each bead, and the count can be mirrored in an ongoing notification.
 
 ### 🕋 Sacred Direction
 A responsive compass utilizing real-time device sensors to indicate the precise direction and distance to the Kaaba in Makkah, complete with sensor calibration feedback.
