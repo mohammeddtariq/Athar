@@ -17,3 +17,6 @@ key.properties
 *.aab
 app/release/
 /app/release/
+
+# Local scratch workspace, not part of the build
+/scratch/
