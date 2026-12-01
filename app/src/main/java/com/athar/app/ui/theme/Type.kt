@@ -25,6 +25,23 @@ val ThmanyahSans = FontFamily(
     Font(R.font.thmanyah_sans_black, FontWeight.Black)
 )
 
+/**
+ * Thmanyah Sans carries Latin and Arabic only. A name written in another
+ * script has to borrow the platform face, and the borrow drops the requested
+ * weight, so ask for the system family explicitly to keep it as heavy as the
+ * names beside it.
+ */
+fun fontFamilyForText(text: String): FontFamily =
+    if (text.any { it.needsPlatformFace() }) FontFamily.SansSerif else ThmanyahSans
+
+private fun Char.needsPlatformFace(): Boolean {
+    val code = code
+    return code in 0x0400..0x052F || // Cyrillic
+        code in 0x0900..0x09FF ||    // Devanagari and Bengali
+        code in 0x4E00..0x9FFF ||    // CJK ideographs
+        code in 0xAC00..0xD7AF       // Hangul
+}
+
 val ThmanyahSerifDisplay = FontFamily(
     Font(R.font.thmanyah_serif_display_light, FontWeight.Light),
     Font(R.font.thmanyah_serif_display_regular, FontWeight.Normal),

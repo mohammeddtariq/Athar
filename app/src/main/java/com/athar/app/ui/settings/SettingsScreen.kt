@@ -141,6 +141,7 @@ import com.athar.app.ui.theme.AtharTextSecondary
 import com.athar.app.ui.theme.AtharThemeId
 import com.athar.app.ui.theme.AtharThemeState
 import com.athar.app.ui.theme.ThmanyahSans
+import com.athar.app.ui.theme.fontFamilyForText
 import com.athar.app.ui.theme.ThmanyahSerifDisplay
 import com.athar.app.BuildConfig
 import com.athar.app.ui.components.AppUpdateDialog
@@ -2676,7 +2677,7 @@ private fun LangChip(
     ) {
         Text(
             label,
-            fontFamily = ThmanyahSans,
+            fontFamily = fontFamilyForText(label),
             fontWeight = if (selected) FontWeight.Black else FontWeight.Bold,
             fontSize = 13.sp,
             color = if (selected) AtharPrimaryLight else AtharTextSecondary,

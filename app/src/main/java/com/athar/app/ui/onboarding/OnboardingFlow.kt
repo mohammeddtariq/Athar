@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -43,9 +44,11 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -120,6 +123,7 @@ import com.athar.app.ui.theme.AtharTextSecondary
 import com.athar.app.ui.theme.AtharThemeId
 import com.athar.app.ui.theme.AtharThemeState
 import com.athar.app.ui.theme.ThmanyahSans
+import com.athar.app.ui.theme.fontFamilyForText
 import com.athar.app.data.PresetCity
 import com.athar.app.data.presetCities
 import com.athar.app.ui.theme.ThmanyahSerifDisplay
@@ -677,7 +681,9 @@ private fun GreetingStep(
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             AppLanguages.all.chunked(2).forEach { row ->
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(IntrinsicSize.Min),
                     horizontalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     row.forEach { lang ->
@@ -686,7 +692,9 @@ private fun GreetingStep(
                             languageSubtitle = lang.englishName,
                             isSelected = language == lang.code,
                             onClick = { onPickLanguage(lang.code) },
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
                         )
                     }
                     if (row.size == 1) Spacer(Modifier.weight(1f))
@@ -1296,7 +1304,7 @@ private fun LanguageCard(
     )
     Box(
         modifier = modifier
-            .height(82.dp)
+            .heightIn(min = 82.dp)
             .clip(RoundedCornerShape(18.dp))
             .border(1.2.dp, borderColor, RoundedCornerShape(18.dp))
             .background(bgColor)
@@ -1332,7 +1340,7 @@ private fun LanguageCard(
             }
             Text(
                 text = languageName,
-                fontFamily = ThmanyahSans,
+                fontFamily = fontFamilyForText(languageName),
                 fontWeight = FontWeight.Black,
                 fontSize = 15.sp,
                 color = if (isSelected) AtharPrimaryLight else AtharTextPrimary,
