@@ -44,7 +44,7 @@ Precise astronomical calculations based on major global conventions. The prayer 
 A tranquil space dedicated to the words of the Holy Quran. Designed for continuous reflection, with comfortable reading modes and customizable typography.
 
 ### 🎧 Al-Amanah
-A sanctuary for listening: recitations from esteemed reciters, live Quran radio from Cairo and Makkah, and a growing Tawasheeh collection. A recorded soundscape — rain, forest birds, waves, a river, night crickets, or a soft fire — can run underneath, with its own volume and a sleep timer.
+A sanctuary for listening: recitations from esteemed reciters, live Quran radio, and a growing Tawasheeh collection, and more.
 
 ### 🤲 Daily Remembrance
 A curated collection of authentic supplications drawn from Hisnul Muslim. Designed for daily morning, evening, and post-prayer Adhkar, supported by an intuitive digital counter with gentle haptic response.
@@ -59,7 +59,7 @@ A responsive compass utilizing real-time device sensors to indicate the precise 
 Thoughtful, poetic notification phrases in every interface language, tailored for each prayer time. Complemented by a custom-crafted, gentle notification chime designed specifically for the Athar identity.
 
 ### 🌍 Fifteen Languages
-Arabic, English, French, Spanish, German, Portuguese, Russian, Turkish, Indonesian, Malay, Urdu, Persian, Bengali, Hindi and Simplified Chinese — with right-to-left layouts for Arabic, Urdu and Persian.
+Arabic, English, French, Spanish, German, Portuguese, Russian, Turkish, Indonesian, Malay, Urdu, Persian, Bengali, Hindi and Simplified Chinese with right-to-left layouts.
 
 ### 🛡️ Pure and Distraction-Free
 Completely offline-capable and free of third-party analytics, account mandates, and advertisements. Your worship remains private, focused, and uninterrupted.
