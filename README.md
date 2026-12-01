@@ -50,7 +50,7 @@ A sanctuary for listening: recitations from esteemed reciters, live Quran radio,
 A curated collection of authentic supplications drawn from Hisnul Muslim. Designed for daily morning, evening, and post-prayer Adhkar, supported by an intuitive digital counter with gentle haptic response.
 
 ### 📿 Al-Yaqut
-A hand-strung digital masbaha: thirty-three ivory pearls with brass dividers, the chosen dhikr above and the tally in the middle. Gentle haptics and sound mark each bead, and the count can be mirrored in an ongoing notification.
+A hand-strung digital masbaha with custom preferences and tweaks.
 
 ### 🕋 Sacred Direction
 A responsive compass utilizing real-time device sensors to indicate the precise direction and distance to the Kaaba in Makkah, complete with sensor calibration feedback.
